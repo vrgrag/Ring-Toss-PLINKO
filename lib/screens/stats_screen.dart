@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../pipeline/beacon.dart';
 import '../services/stats_service.dart';
 import '../widgets/game_background.dart';
 import '../widgets/neon_button.dart';
@@ -12,6 +13,12 @@ class StatsScreen extends StatefulWidget {
 }
 
 class _StatsScreenState extends State<StatsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    Beacon.screen('stats');
+  }
+
   @override
   Widget build(BuildContext context) {
     final StatsService s = StatsService.instance;

@@ -1,7 +1,7 @@
 name: ringtossplinko
-description: "Ring Toss - a casual color puzzle game."
+description: "Ring Toss - Plinko style neon color puzzle."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.10.8
@@ -11,24 +11,37 @@ dependencies:
     sdk: flutter
 
   cupertino_icons: ^1.0.8
+
+  # ── Gray-flow stack (diversified within/above floors) ──
   webview_flutter: ^4.10.0
-  shared_preferences: ^2.3.3
+  webview_flutter_android: ^4.3.0
+  shared_preferences: ^2.3.2
+  connectivity_plus: ^6.0.5
+  appsflyer_sdk: ^6.16.2
+  firebase_core: ^3.6.0
+  firebase_messaging: ^15.1.3
+  firebase_app_check: ^0.3.2
+  flutter_local_notifications: ^17.2.3
+  flutter_secure_storage: ^9.2.2
+  device_info_plus: ^10.1.2
+  http: ^1.2.2
+  url_launcher: ^6.3.1
+  clarity_flutter: ^1.1.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
 
 flutter_launcher_icons:
   android: true
   ios: false
-  image_path: "assets/Icon.png"
-  min_sdk_android: 21
-  adaptive_icon_background: "#0B0F1A"
-  adaptive_icon_foreground: "assets/Icon.png"
-  adaptive_icon_foreground_inset: 0
+  image_path: "assets/app_icon_v2.png"
+  min_sdk_android: 26
+  adaptive_icon_background: "#111120"
+  adaptive_icon_foreground: "assets/app_icon_v2.png"
+  adaptive_icon_foreground_inset: 12
   remove_alpha_ios: true
 
 flutter:
@@ -43,7 +56,6 @@ flutter:
     - assets/cyan_ring_asset.webp
     - assets/Game_Name.webp
     - assets/green_sphere_asset.webp
-    - assets/Horizontal_Loading_Screen.webp
     - assets/Icon.png
     - assets/inactive_game_board_tile_asset.webp
     - assets/orange_sphere_asset.webp
@@ -51,5 +63,5 @@ flutter:
     - assets/pink_sphere_asset.webp
     - assets/purple_ring_asset.webp
     - assets/purple_sphere_asset.webp
-    - assets/Vertical_Loading_Screen.webp
     - assets/yellow_sphere_asset.webp
+    - assets/ring_neon_backdrop_pack/

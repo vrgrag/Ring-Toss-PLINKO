@@ -43,3 +43,10 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Signing + Firebase — never commit real credentials
+/android/key.properties
+/android/app/google-services.json
+/android/*.jks
+/android/*.keystore
+

@@ -1,0 +1,22 @@
+{
+  "_comment": "Replace with a real google-services.json downloaded from Firebase Console → Project Settings → Android app. package_name MUST equal com.ringtoss.ringtossplinko. Do NOT commit the real file to git.",
+  "project_info": {
+    "project_number": "000000000000",
+    "project_id": "ring-toss-example",
+    "storage_bucket": "ring-toss-example.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
+        "android_client_info": {
+          "package_name": "com.ringtoss.ringtossplinko"
+        }
+      },
+      "api_key": [
+        { "current_key": "REPLACE_ME" }
+      ]
+    }
+  ],
+  "configuration_version": "1"
+}

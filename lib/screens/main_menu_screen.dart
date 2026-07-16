@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../pipeline/beacon.dart';
 import '../services/stats_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/game_background.dart';
@@ -20,6 +21,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
   void initState() {
     super.initState();
     StatsService.instance.addListener(_onStats);
+    Beacon.screen('menu');
   }
 
   @override
@@ -33,20 +35,27 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
   }
 
   Future<void> _openGame() async {
+    Beacon.event('menu_play_tap');
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => GameScreen(levelIndex: StatsService.instance.currentLevel - 1),
       ),
     );
-    if (mounted) setState(() {});
+    if (mounted) {
+      Beacon.screen('menu');
+      setState(() {});
+    }
   }
 
   Future<void> _openWebPage(String title, String url) async {
+    Beacon.event('menu_open_web');
+    Beacon.tag('menu_web_target', title);
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => WebViewScreen(title: title, url: url),
       ),
     );
+    if (mounted) Beacon.screen('menu');
   }
 
   @override

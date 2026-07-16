@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../game/game_controller.dart';
 import '../game/level_generator.dart';
+import '../pipeline/beacon.dart';
 import '../services/stats_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/game_background.dart';
@@ -28,6 +29,9 @@ class _GameScreenState extends State<GameScreen> {
     _levelIndex = widget.levelIndex.clamp(0, 999);
     _controller = GameController(LevelGenerator.generate(_levelIndex))
       ..addListener(_onStateChanged);
+    Beacon.screen('game');
+    Beacon.tag('level', '${_levelIndex + 1}');
+    Beacon.event('game_start');
   }
 
   @override
@@ -50,12 +54,17 @@ class _GameScreenState extends State<GameScreen> {
         movesUsed: moves,
         levelIndex: _levelIndex,
       );
+      Beacon.event('game_win');
+      Beacon.tag('last_win_level', '${_levelIndex + 1}');
+      Beacon.tag('last_win_score', '$score');
       WidgetsBinding.instance.addPostFrameCallback((_) => _showWinDialog(score));
     } else if (_controller.status == LevelStatus.lost) {
       _resolving = true;
       StatsService.instance.registerLevelFailed(
         movesUsed: _controller.movesUsed,
       );
+      Beacon.event('game_lose');
+      Beacon.tag('last_lose_level', '${_levelIndex + 1}');
       WidgetsBinding.instance.addPostFrameCallback((_) => _showLossDialog());
     }
   }
@@ -109,6 +118,8 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   void _restart() {
+    Beacon.event('game_retry');
+    Beacon.tag('level', '${_levelIndex + 1}');
     setState(() {
       _resolving = false;
       _controller.removeListener(_onStateChanged);
@@ -127,6 +138,8 @@ class _GameScreenState extends State<GameScreen> {
       _controller = GameController(LevelGenerator.generate(_levelIndex))
         ..addListener(_onStateChanged);
     });
+    Beacon.event('game_next_level');
+    Beacon.tag('level', '${_levelIndex + 1}');
   }
 
   Future<bool> _confirmExit() async {

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import '../pipeline/beacon.dart';
 import '../theme/app_theme.dart';
 
 class WebViewScreen extends StatefulWidget {
@@ -24,6 +25,8 @@ class _WebViewScreenState extends State<WebViewScreen> {
   @override
   void initState() {
     super.initState();
+    Beacon.screen('menu_web');
+    Beacon.tag('menu_web_title', widget.title);
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(Colors.white)
